@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sri Rangan S | Cyber Security Portfolio</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-color: #00ffcc; /* Cyber Green */
+            --secondary-color: #1a1a1a; /* Dark Grey */
+            --bg-color: #0d0d0d; /* Black */
+            --text-color: #e0e0e0;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: rgba(0, 0, 0, 0.85);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 0;
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            border-bottom: 2px solid #333;
+            display: inline-block;
+            padding-bottom: 10px;
+            text-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+        }
+
+        /* Hero Section */
+        #home {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 0;
+        }
+
+        #home h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+        }
+
+        #home h3 {
+            font-size: 1.8rem;
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 30px;
+            background: var(--primary-color);
+            color: #000;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            margin-top: 20px;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #fff;
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px var(--primary-color);
+        }
+
+        /* Contact Details in Hero */
+        .contact-info {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #ccc;
+            background: rgba(0,0,0,0.6);
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .contact-info span {
+            margin-right: 15px;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        /* About & Skills */
+        .about-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+
+        .skills-box {
+            background: rgba(26, 26, 26, 0.8);
+            padding: 20px;
+            border-left: 3px solid var(--primary-color);
+            backdrop-filter: blur(8px);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .skills-box h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .skills-list li {
+            list-style: none;
+            margin-bottom: 8px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 5px;
+        }
+
+        /* Projects & Experience Cards */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: rgba(26, 26, 26, 0.8);
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            transition: 0.3s;
+            backdrop-filter: blur(8px);
+        }
+
+        .card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .card h3 {
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .card span {
+            font-size: 0.85rem;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .tags {
+            margin-top: 15px;
+        }
+
+        .tag {
+            background: #333;
+            color: #fff;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(17, 17, 17, 0.9);
+            padding: 20px;
+            text-align: center;
+            margin-top: 50px;
+            border-top: 1px solid #333;
+            position: relative;
+            z-index: 1;
+        }
+
+        .social-links a {
+            color: #fff;
+            margin: 0 10px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            #home h1 { font-size: 2.5rem; }
+            #home h3 { font-size: 1.2rem; }
+            .contact-info span { display: block; margin-bottom: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Unicorn Studio Animation Background -->
+    <div data-us-project="p7Ff6pfTrb5Gs59C7nLC" style="position: fixed; width: 100%; height: 100%; left: 0; top: 0; z-index: -10;"></div>
+    <script type="text/javascript">
+      !function(){if(!window.UnicornStudio){window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.29/dist/unicornStudio.umd.js",i.onload=function(){window.UnicornStudio.isInitialized||(UnicornStudio.init(),window.UnicornStudio.isInitialized=!0)},(document.head || document.body).appendChild(i)}}();
+    </script>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#home" class="logo">SRI RANGAN S</a>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#projects">Projects</a>
+                <a href="#experience">Experience</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home">
+        <h3>Hello, I'm</h3>
+        <h1>SRI RANGAN S</h1>
+        <h3>Cyber Security Enthusiast & CTF Developer</h3>
+        <p style="max-width: 600px;">Focused on Penetration Testing, OSINT, and Digital Forensics.</p>
+        <div class="contact-info">
+            <span>📍 Gudalur, Theni District</span>
+            <span>📞 +91 6385871571</span>
+            <span>✉️ srangan094@gmail.com</span>
+        </div>
+        <a href="#projects" class="btn">View My Work</a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2>About Me</h2>
+        <div class="about-content">
+            <div>
+                <p>I am a dedicated Cyber Security Student currently pursuing a B.E. in Cyber Security. My passion lies in identifying vulnerabilities and strengthening system defenses through rigorous Penetration Testing and Open Source Intelligence (OSINT).</p>
+                <br>
+                <p>I actively sharpen my skills by developing backend infrastructures for Capture The Flag (CTF) events and creating educational security tools. My goal is to leverage my technical skills to secure digital infrastructures and mitigate emerging cyber threats.</p>
+            </div>
+            <div class="skills-box">
+                <h3>Technical Skills</h3>
+                <ul class="skills-list">
+                    <li>Penetration Testing</li>
+                    <li>Open Source Intelligence (OSINT)</li>
+                    <li>Digital Forensics</li>
+                    <li>CTF Development</li>
+                    <li>Network Security</li>
+                </ul>
+                <h3 style="margin-top: 20px;">Tools & Languages</h3>
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">Bash</span>
+                    <span class="tag">Wireshark</span>
+                    <span class="tag">Nmap</span>
+                    <span class="tag">Burp Suite</span>
+                    <span class="tag">Linux</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2>Projects</h2>
+        <div class="card-container">
+            <!-- Project 1 -->
+            <div class="card">
+                <h3>ROOTW4R CTF Platform</h3>
+                <span>CTF Development</span>
+                <p style="margin-top: 10px;">Developed a comprehensive platform to host cybersecurity competitions for aspiring ethical hackers. Provided a safe environment for students to practice Web, Pwn, and Crypto challenges.</p>
+                <div class="tags" style="margin-top: 15px;">
+                    <span class="tag">Python</span>
+                    <span class="tag">Web Security</span>
+                    <span class="tag">Linux</span>
+                </div>
+            </div>
+            <!-- Project 2 -->
+            <div class="card">
+                <h3>Wi-Fi Deauthentication Tool</h3>
+                <span>Network Security Tool</span>
+                <p style="margin-top: 10px;">Built a tool to simulate deauthentication attacks to highlight vulnerabilities in WPA2 protocols. Used to educate network administrators on security risks.</p>
+                <div class="tags" style="margin-top: 15px;">
+                    <span class="tag">Python</span>
+                    <span class="tag">Scapy</span>
+                    <span class="tag">Wireless Security</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <h2>Experience</h2>
+        <div class="card-container">
+            <div class="card">
+                <h3>CTF Backend Developer</h3>
+                <span>Startup | 2025 – Present</span>
+                <p style="margin-top: 10px;">Designed and developed secure backend infrastructure for Capture The Flag (CTF) platforms. Created challenges in Web Exploitation, Cryptography, and Forensics.</p>
+            </div>
+            <div class="card">
+                <h3>Organizer</h3>
+                <span>KnulicCTF 2025</span>
+                <p style="margin-top: 10px;">Contributed to the organization and execution of KnulicCTF 2025. Demonstrated strong event management skills and technical expertise.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2>Contact</h2>
+        <p>I am currently open to internships and collaborations.</p>
+        <div style="margin-top: 20px;">
+            <p><strong>Phone:</strong> +91 6385871571</p>
+            <p><strong>Location:</strong> Gudalur, Theni District</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="https://github.com/srangan094-del" target="_blank">GitHub</a>
+            <a href="https://www.linkedin.com/in/sri-rangan-s-b295b5295/" target="_blank">LinkedIn</a>
+            <a href="mailto:srangan094@gmail.com">Email</a>
+        </div>
+        <p style="margin-top: 10px; color: #555;">&copy; 2025 Sri Rangan S. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
